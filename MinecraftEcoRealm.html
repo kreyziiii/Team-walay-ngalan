@@ -1,0 +1,1284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft EcoRealm</title>
+
+<!-- PIXEL FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #4caf50;
+    --secondary: #245c32;
+    --background: #101810;
+    --surface: #19251b;
+    --card: #202e22;
+    --text: #f1f5ef;
+    --muted: #b6c4b5;
+    --glow: rgba(76,175,80,.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+    background: var(--background);
+    color: var(--text);
+    transition: background .3s;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    cursor: pointer;
+}
+
+header {
+    background: rgba(0,0,0,.65);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid var(--primary);
+}
+
+.logo {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--primary);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 20px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.55),
+            rgba(0,0,0,.78)
+        ),
+        url("https://minecraft.fandom.com/wiki/Special:FilePath/MC_key_art.jpg")
+        center/cover no-repeat;
+
+    background-color: #263b25;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(23px,4vw,43px);
+    line-height: 1.7;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 5px black;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: #e0e0e0;
+    line-height: 1.5;
+    font-size: 25px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 3px black;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 16px 22px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border: 3px solid rgba(0,0,0,.3);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    line-height: 1.8;
+    transition: .2s;
+}
+
+.hero-button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(16px,2.5vw,24px);
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 23px;
+}
+
+.dimension-section,
+.threat-section {
+    background: var(--surface);
+}
+
+/* DIMENSION BUTTONS */
+
+.dimension-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.dimension-btn {
+    padding: 15px 20px;
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.8;
+    transition: .25s;
+}
+
+.dimension-btn:hover,
+.dimension-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 15px var(--glow);
+}
+
+/* DIMENSION DISPLAY */
+
+.dimension-display {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: center;
+    background: var(--card);
+    padding: 20px;
+    border: 2px solid rgba(255,255,255,.08);
+}
+
+.dimension-image-wrapper {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: linear-gradient(135deg,var(--secondary),var(--primary));
+}
+
+.dimension-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.dimension-info h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.dimension-info p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.dimension-tag {
+    display: inline-block;
+    padding: 9px 12px;
+    background: var(--primary);
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* BIOME AND MOB CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.eco-card {
+    background: var(--card);
+    border: 2px solid rgba(255,255,255,.08);
+    overflow: hidden;
+    transition: transform .25s,box-shadow .25s;
+}
+
+.eco-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--glow);
+}
+
+.card-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: linear-gradient(135deg,var(--secondary),var(--primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    image-rendering: auto;
+}
+
+.card-image .image-fallback {
+    display: none;
+    color: white;
+    font-size: 45px;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.card-content p {
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.card-button {
+    width: 100%;
+    padding: 13px 8px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    font-size: 9px;
+    line-height: 1.8;
+    transition: .2s;
+}
+
+.card-button:hover {
+    filter: brightness(1.2);
+}
+
+.mob-card .card-image {
+    height: 210px;
+}
+
+.mob-card .card-image img {
+    object-fit: contain;
+    padding: 12px;
+    image-rendering: pixelated;
+}
+
+/* INFORMATION CARDS */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--card);
+    border-left: 4px solid var(--primary);
+    padding: 22px;
+}
+
+.info-card h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 21px;
+}
+
+/* CONSERVATION */
+
+.conservation-content {
+    max-width: 900px;
+    margin: auto;
+    background: var(--card);
+    padding: 30px;
+    border: 2px solid rgba(255,255,255,.08);
+}
+
+.conservation-content h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 20px 0 10px;
+}
+
+.conservation-content h3:first-child {
+    margin-top: 0;
+}
+
+.conservation-content p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 22px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    background: #080d09;
+    color: var(--muted);
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 650px;
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    overflow: hidden;
+    position: relative;
+    margin: auto;
+}
+
+.modal-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: var(--card);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-body h2 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.modal-body p {
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: rgba(0,0,0,.75);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    z-index: 2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:750px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .dimension-display {
+        grid-template-columns: 1fr;
+    }
+
+    .dimension-image-wrapper {
+        height: 240px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+
+@media(max-width:450px) {
+    .dimension-btn {
+        width: 100%;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 20px;
+    }
+
+    .hero p {
+        font-size: 22px;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MINECRAFT <span>ECOREALM</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dimensions">Dimensions</a>
+        <a href="#biomes">Biomes</a>
+        <a href="#mobs">Mobs</a>
+        <a href="#threats">Threats</a>
+        <a href="#conservation">Conservation</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Explore <span>EcoRealm</span></h1>
+
+        <p>
+            Discover the ecosystems of Minecraft. Explore different dimensions,
+            learn about their biomes and creatures, and understand why protecting
+            the environment matters.
+        </p>
+
+        <a href="#dimensions" class="hero-button">START EXPLORING</a>
+    </div>
+</section>
+
+<section class="dimension-section" id="dimensions">
+
+    <div class="section-heading">
+        <h2>Explore the Dimensions</h2>
+        <p>Choose a Minecraft dimension to discover its unique environment.</p>
+    </div>
+
+    <div class="dimension-buttons">
+        <button class="dimension-btn active"
+            onclick="changeDimension('overworld',this)">OVERWORLD</button>
+
+        <button class="dimension-btn"
+            onclick="changeDimension('nether',this)">THE NETHER</button>
+
+        <button class="dimension-btn"
+            onclick="changeDimension('end',this)">THE END</button>
+    </div>
+
+    <div class="dimension-display">
+
+        <div class="dimension-image-wrapper">
+            <img
+                id="dimensionImage"
+                class="dimension-image"
+                src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Minecraft_-_Jungle.jpg"
+                alt="Minecraft Overworld"
+            >
+        </div>
+
+        <div class="dimension-info">
+            <h3 id="dimensionName">The Overworld</h3>
+
+            <p id="dimensionDescription">
+                The Overworld is the main dimension of Minecraft. It contains
+                diverse environments, including forests, oceans, deserts,
+                mountains, and plains. Many familiar animals and creatures live
+                in this dimension.
+            </p>
+
+            <span class="dimension-tag" id="dimensionTag">
+                NATURAL ECOSYSTEM
+            </span>
+        </div>
+
+    </div>
+</section>
+
+<section id="biomes">
+    <div class="section-heading">
+        <h2 id="biomeHeading">Overworld Biomes</h2>
+        <p id="biomeSubtitle">
+            Discover the different environments found in this dimension.
+        </p>
+    </div>
+
+    <div class="card-grid" id="biomeContainer"></div>
+</section>
+
+<section class="threat-section" id="mobs">
+    <div class="section-heading">
+        <h2 id="mobHeading">Overworld Mobs</h2>
+        <p id="mobSubtitle">
+            Meet the creatures that inhabit this dimension.
+        </p>
+    </div>
+
+    <div class="card-grid" id="mobContainer"></div>
+</section>
+
+<section id="threats">
+    <div class="section-heading">
+        <h2>Environmental Threats</h2>
+        <p>Environmental changes can affect the balance of ecosystems.</p>
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>Deforestation</h3>
+            <p>
+                Removing too many trees can destroy animal habitats and reduce
+                the resources available to organisms. Forest ecosystems depend
+                on trees for shelter, food, and environmental balance.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Pollution</h3>
+            <p>
+                Pollution can damage natural environments. Waste and harmful
+                substances can affect water, soil, plants, and animals.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Habitat Destruction</h3>
+            <p>
+                When natural habitats are damaged or removed, animals may lose
+                their homes, food sources, and safe places to reproduce.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Climate Change</h3>
+            <p>
+                Changes in temperature and weather patterns can affect where
+                plants and animals survive. Ecosystems may struggle to adapt
+                to rapid environmental changes.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="threat-section" id="conservation">
+    <div class="section-heading">
+        <h2>Ecosystem Conservation</h2>
+        <p>Protecting the environment helps maintain biodiversity and ecological balance.</p>
+    </div>
+
+    <div class="conservation-content">
+
+        <h3>Protect Natural Habitats</h3>
+        <p>
+            Forests, oceans, deserts, and other ecosystems provide homes
+            for many organisms. Protecting these environments helps preserve
+            biodiversity.
+        </p>
+
+        <h3>Plant and Protect Trees</h3>
+        <p>
+            Trees provide oxygen, absorb carbon dioxide, prevent soil erosion,
+            and serve as habitats for different organisms.
+        </p>
+
+        <h3>Reduce Waste and Pollution</h3>
+        <p>
+            Proper waste disposal, recycling, and reducing unnecessary plastic
+            use can help prevent pollution and protect natural resources.
+        </p>
+
+        <h3>Preserve Biodiversity</h3>
+        <p>
+            Every organism plays a role in its ecosystem. Protecting different
+            species helps maintain food chains and ecological stability.
+        </p>
+
+        <h3>Conclusion</h3>
+        <p>
+            Minecraft allows players to explore different environments and
+            understand how organisms interact with their surroundings.
+            Just like in the real world, every ecosystem needs balance.
+            Protecting nature is important because all living things depend
+            on healthy environments to survive.
+        </p>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>Minecraft EcoRealm | An Educational Ecosystem Exploration Project</p>
+    <p>Not affiliated with or endorsed by Mojang or Microsoft.</p>
+</footer>
+
+<div class="modal" id="detailsModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeDetails()">&times;</button>
+
+        <img id="modalImage" class="modal-image" src="" alt="">
+
+        <div class="modal-body">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <p id="modalHabitat"></p>
+            <p id="modalExtra"></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+/* DIMENSION IMAGE LINKS */
+
+const dimensionImages = {
+    overworld:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Minecraft_-_Jungle.jpg",
+
+    nether:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Screenshot_from_the_Minecraft_Nether.png",
+
+    end:
+        "https://commons.wikimedia.org/wiki/Special:Redirect/file/Screenshot_from_the_Minecraft_End.png"
+};
+
+/* IMAGE HELPERS */
+
+function wikiImage(filename) {
+    return "https://minecraft.wiki/wiki/Special:FilePath/" +
+        encodeURIComponent(filename);
+}
+
+const biomeImages = {
+    "plains": "Plains.png",
+    "forest": "Forest.png",
+    "taiga": "Taiga.png",
+    "jungle": "Jungle.png",
+    "savanna": "Savanna.png",
+    "desert": "Desert.png",
+    "swamp": "Swamp.png",
+    "snowy-plains": "Snowy_Plains.png",
+    "jagged-peaks": "Jagged_Peaks.png",
+    "ocean": "Ocean.png",
+
+    "nether-wastes": "Nether_Wastes.png",
+    "crimson-forest": "Crimson_Forest.png",
+    "warped-forest": "Warped_Forest.png",
+    "soul-sand-valley": "Soul_Sand_Valley.png",
+    "basalt-deltas": "Basalt_Deltas.png",
+
+    "the-end": "The_End.png",
+    "end-highlands": "End_Highlands.png",
+    "end-midlands": "End_Midlands.png",
+    "end-barrens": "End_Barrens.png",
+    "small-end-islands": "Small_End_Islands.png"
+};
+
+function biomeImage(id) {
+    return biomeImages[id] ? wikiImage(biomeImages[id]) : "";
+}
+
+function mobImage(filename) {
+    return wikiImage(filename);
+}
+
+/* DIMENSION DATA */
+
+const dimensions = {
+
+    overworld: {
+        name: "The Overworld",
+        description:
+            "The Overworld is the main dimension of Minecraft. It contains diverse environments, including forests, oceans, deserts, mountains, and plains. Many familiar animals and creatures live in this dimension.",
+        tag: "NATURAL ECOSYSTEM",
+
+        theme: {
+            primary: "#4caf50",
+            secondary: "#245c32",
+            background: "#101810",
+            surface: "#19251b",
+            card: "#202e22",
+            glow: "rgba(76,175,80,.25)"
+        },
+
+        biomes: [
+            {
+                id: "plains",
+                name: "Plains",
+                description: "A wide and mostly flat grassland with scattered flowers, grass, and occasional trees.",
+                habitat: "Commonly found across open grassy areas. Villages and many passive animals can generate here.",
+                extra: "Plains are useful for farming and provide open spaces for different organisms.",
+                emoji: "🌾"
+            },
+            {
+                id: "forest",
+                name: "Forest",
+                description: "A wooded environment filled with oak and birch trees, grass, flowers, and other vegetation.",
+                habitat: "Trees provide shelter for animals and create a shaded environment.",
+                extra: "Forests provide wood and support different forms of life.",
+                emoji: "🌳"
+            },
+            {
+                id: "taiga",
+                name: "Taiga",
+                description: "A cold forest biome characterized by spruce trees, ferns, and a cooler climate.",
+                habitat: "Found in colder regions of the Overworld. Wolves, foxes, and rabbits can appear here.",
+                extra: "Its vegetation is adapted to colder conditions.",
+                emoji: "🌲"
+            },
+            {
+                id: "jungle",
+                name: "Jungle",
+                description: "A dense tropical biome with tall jungle trees, vines, bushes, and thick vegetation.",
+                habitat: "Provides shelter for parrots, ocelots, and other jungle creatures.",
+                extra: "Jungle environments contain thick vegetation and large trees.",
+                emoji: "🌴"
+            },
+            {
+                id: "savanna",
+                name: "Savanna",
+                description: "A warm and dry grassland featuring acacia trees and tall grass.",
+                habitat: "Horses, donkeys, and other passive mobs can spawn in this biome.",
+                extra: "Its open landscape is different from the dense vegetation of forests.",
+                emoji: "🌅"
+            },
+            {
+                id: "desert",
+                name: "Desert",
+                description: "A dry biome mostly covered with sand, cacti, and dead bushes.",
+                habitat: "Rabbits can spawn here, while husks are hostile mobs associated with desert areas.",
+                extra: "Water is limited, and vegetation is sparse.",
+                emoji: "🏜️"
+            },
+            {
+                id: "swamp",
+                name: "Swamp",
+                description: "A wet environment containing shallow water, muddy areas, lily pads, and swamp trees.",
+                habitat: "Frogs, slimes under certain conditions, and other creatures can be found here.",
+                extra: "Swamps contain water and vegetation that support different organisms.",
+                emoji: "🐸"
+            },
+            {
+                id: "snowy-plains",
+                name: "Snowy Plains",
+                description: "A cold and open landscape covered in snow and ice, with very limited vegetation.",
+                habitat: "Rabbits and polar bears can be found in suitable snowy regions.",
+                extra: "The environment has low temperatures and frequent snow-covered terrain.",
+                emoji: "❄️"
+            },
+            {
+                id: "jagged-peaks",
+                name: "Jagged Peaks",
+                description: "A high-altitude mountain biome with steep slopes, stone, snow, and exposed peaks.",
+                habitat: "Goats are associated with mountain biomes and can spawn in these areas.",
+                extra: "The steep terrain makes this biome one of the most challenging environments to explore.",
+                emoji: "⛰️"
+            },
+            {
+                id: "ocean",
+                name: "Ocean",
+                description: "A large aquatic environment filled with water, seagrass, kelp, and underwater structures.",
+                habitat: "Dolphins, turtles, fish, and other aquatic mobs live in ocean environments.",
+                extra: "Ocean ecosystems contain many aquatic organisms and underwater habitats.",
+                emoji: "🌊"
+            }
+        ],
+
+        mobs: [
+            ["Cow","Cow.png","A passive animal found in several grassy biomes.","Commonly spawns in grassy areas such as plains and forests.","Cows provide leather and beef in Minecraft."],
+            ["Sheep","Sheep.png","A passive farm animal known for its wool.","Often found in grassy biomes, including plains.","Sheep can be sheared to collect wool."],
+            ["Pig","Pig.png","A passive animal commonly found in grassy environments.","Can spawn in several Overworld biomes.","Pigs provide porkchops when harvested."],
+            ["Chicken","Chicken.png","A small passive animal that lays eggs.","Can spawn in grassy Overworld biomes.","Chickens provide eggs, feathers, and food."],
+            ["Wolf","Wolf.png","A neutral animal that can become a companion when tamed.","Found in several forest and taiga-related biomes.","Wolves can be tamed and help players."],
+            ["Fox","Fox.png","A small animal known for its quick movement and behavior.","Found in taiga and snowy taiga environments.","Foxes can pick up and carry certain items."],
+            ["Rabbit","Rabbit.png","A small passive mob that hops around its environment.","Found in deserts, snowy regions, and other suitable biomes.","Rabbits can drop rabbit hide and rabbit meat."],
+            ["Parrot","Parrot.png","A colorful passive bird that can imitate nearby hostile mobs.","Found in jungle biomes.","Parrots can be tamed with seeds."],
+            ["Ocelot","Ocelot.png","A shy feline mob that lives in jungle environments.","Found in jungle biomes.","Ocelots are cautious around players."],
+            ["Panda","Panda.png","A passive animal with different personalities and behaviors.","Found in jungle and bamboo jungle environments.","Pandas eat bamboo."],
+            ["Goat","Goat.png","A mountain-dwelling animal known for jumping and ramming.","Found in mountain biomes such as jagged peaks.","Goats can produce goat horns under certain conditions."],
+            ["Frog","Frog.png","An amphibious mob with different variants depending on the environment.","Found in swamp and mangrove swamp biomes.","Frogs can produce froglights by eating small magma cubes."],
+            ["Axolotl","Axolotl.png","An aquatic creature that can help players fight underwater hostile mobs.","Found in lush caves, usually in water.","Axolotls are aquatic mobs with several color variants."],
+            ["Dolphin","Dolphin.png","An aquatic animal that swims through ocean waters.","Found in non-frozen ocean biomes.","Dolphins can give players a swimming speed effect."],
+            ["Turtle","Turtle.png","A passive aquatic mob that lays eggs on sandy beaches.","Found on beaches and in nearby ocean environments.","Turtles can drop scutes as they grow."],
+            ["Polar Bear","Polar_Bear.png","A large animal that lives in cold environments.","Found in snowy plains, ice spikes, and frozen ocean areas.","Polar bears are neutral under certain conditions."],
+            ["Bee","Bee.png","A flying mob that collects pollen from flowers and produces honey.","Found in flower forests, plains, and other suitable biomes.","Bees help pollinate crops in Minecraft."]
+        ]
+    },
+
+    nether: {
+        name: "The Nether",
+        description:
+            "The Nether is a dangerous dimension filled with lava, fire, unusual fungi, and hostile creatures. Its environments include crimson forests, warped forests, soul sand valleys, and basalt deltas.",
+        tag: "VOLCANIC ENVIRONMENT",
+
+        theme: {
+            primary: "#ff5722",
+            secondary: "#8c2416",
+            background: "#1b0c09",
+            surface: "#29130f",
+            card: "#361b15",
+            glow: "rgba(255,87,34,.25)"
+        },
+
+        biomes: [
+            {
+                id: "nether-wastes",
+                name: "Nether Wastes",
+                description: "A barren and dangerous biome covered with netherrack and large lava formations.",
+                habitat: "Hostile mobs such as ghasts, magma cubes, and zombified piglins can appear here.",
+                extra: "This is the most common and recognizable Nether environment.",
+                emoji: "🔥"
+            },
+            {
+                id: "crimson-forest",
+                name: "Crimson Forest",
+                description: "A red fungal forest filled with crimson trees, roots, and vegetation.",
+                habitat: "Piglins and hoglins are associated with this biome.",
+                extra: "Its red-colored vegetation makes it visually distinct.",
+                emoji: "🍄"
+            },
+            {
+                id: "warped-forest",
+                name: "Warped Forest",
+                description: "A blue-green fungal forest featuring warped trees and unusual vegetation.",
+                habitat: "Endermen commonly spawn in this biome.",
+                extra: "Compared with other Nether biomes, it is generally less hostile.",
+                emoji: "🌌"
+            },
+            {
+                id: "soul-sand-valley",
+                name: "Soul Sand Valley",
+                description: "A large valley covered with soul sand, soul soil, fossils, and blue soul fire.",
+                habitat: "Ghasts, skeletons, and other Nether mobs can spawn here.",
+                extra: "The valley has an eerie atmosphere and large open spaces.",
+                emoji: "💀"
+            },
+            {
+                id: "basalt-deltas",
+                name: "Basalt Deltas",
+                description: "A volcanic biome with basalt formations, blackstone, ash particles, and lava.",
+                habitat: "Magma cubes commonly spawn in this environment.",
+                extra: "Its rough terrain and volcanic appearance make movement difficult.",
+                emoji: "🌋"
+            }
+        ],
+
+        mobs: [
+            ["Piglin","Piglin.png","A humanoid mob that inhabits the Nether and is interested in gold.","Found in crimson forests, Nether wastes, and bastion remnants.","Piglins can barter with players who give them gold ingots."],
+            ["Zombified Piglin","Zombified_Piglin.png","An undead version of a piglin that can be found wandering the Nether.","Commonly found throughout Nether environments.","They become hostile when attacked."],
+            ["Hoglin","Hoglin.png","A large hostile creature that resembles a boar.","Found in crimson forests.","Hoglins can be bred using crimson fungi."],
+            ["Strider","Strider.png","A passive lava-walking creature that can move across lava.","Found around lava lakes in the Nether.","Players can ride striders using a saddle."],
+            ["Ghast","Ghast.png","A large floating hostile mob that shoots explosive fireballs.","Found in open Nether areas, including Nether wastes and soul sand valleys.","Ghasts make a recognizable crying sound."],
+            ["Magma Cube","Magma_Cube.png","A hostile bouncing creature made of magma.","Found in the Nether, especially basalt deltas.","Magma cubes split into smaller cubes when defeated."],
+            ["Enderman","Enderman.png","A tall neutral mob that can teleport and move certain blocks.","Can spawn in warped forests and other Nether areas.","Endermen become hostile when directly stared at or attacked."],
+            ["Skeleton","Skeleton.png","A hostile undead mob that attacks using a bow.","Commonly associated with soul sand valleys in the Nether.","Skeletons can also spawn in other dimensions."],
+            ["Wither Skeleton","Wither_Skeleton.png","A tall hostile skeleton that carries a stone sword.","Found inside Nether fortresses.","Wither skeletons can inflict the Wither effect."]
+        ]
+    },
+
+    end: {
+        name: "The End",
+        description:
+            "The End is a mysterious dimension made up of floating islands, dark skies, and large amounts of end stone. It is home to Endermen, Shulkers, and the Ender Dragon.",
+        tag: "ALIEN ENVIRONMENT",
+
+        theme: {
+            primary: "#b388ff",
+            secondary: "#6135a3",
+            background: "#100c1c",
+            surface: "#1d1530",
+            card: "#29203e",
+            glow: "rgba(179,136,255,.25)"
+        },
+
+        biomes: [
+            {
+                id: "the-end",
+                name: "The End",
+                description: "The central island of the End, featuring end stone, obsidian pillars, and the Ender Dragon.",
+                habitat: "Endermen inhabit the dimension, while the Ender Dragon guards the central island.",
+                extra: "The central island is the location of the main Ender Dragon battle.",
+                emoji: "🌑"
+            },
+            {
+                id: "end-highlands",
+                name: "End Highlands",
+                description: "Large outer End islands with chorus plants and end cities.",
+                habitat: "Endermen and Shulkers can be encountered in these areas.",
+                extra: "End cities and their structures can generate here.",
+                emoji: "🏝️"
+            },
+            {
+                id: "end-midlands",
+                name: "End Midlands",
+                description: "An outer End biome made up of smaller sections of the End island landscape.",
+                habitat: "Endermen can be found throughout the outer End islands.",
+                extra: "These areas connect different parts of the outer End terrain.",
+                emoji: "🌌"
+            },
+            {
+                id: "end-barrens",
+                name: "End Barrens",
+                description: "A barren End biome found along the edges of larger outer islands.",
+                habitat: "Endermen can spawn in this environment.",
+                extra: "The terrain is mostly exposed end stone with limited vegetation.",
+                emoji: "🪨"
+            },
+            {
+                id: "small-end-islands",
+                name: "Small End Islands",
+                description: "Small floating islands scattered across the outer End.",
+                habitat: "Endermen can appear on these islands.",
+                extra: "The islands are separated by large gaps of empty space.",
+                emoji: "✨"
+            }
+        ],
+
+        mobs: [
+            ["Enderman","Enderman.png","A tall, mysterious creature capable of teleporting and carrying certain blocks.","Found throughout the End dimension.","Endermen become hostile when stared at directly or attacked."],
+            ["Ender Dragon","Ender_Dragon.png","A powerful boss mob that guards the central island of the End.","Found on the central End island.","Defeating the Ender Dragon opens access to the End's exit portal."],
+            ["Shulker","Shulker.png","A hostile mob that hides inside a shell and shoots homing projectiles.","Found in End cities on the outer End islands.","Shulkers can inflict levitation using their projectiles."],
+            ["Endermite","Endermite.png","A small hostile mob that can appear when a player uses an Ender Pearl.","Can appear in the End and other dimensions through Ender Pearl use.","Endermites are among the smallest hostile mobs in Minecraft."]
+        ]
+    }
+
+};
+
+/* CREATE IMAGE */
+
+function createImage(src,alt,emoji) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "card-image";
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    img.loading = "lazy";
+
+    const fallback = document.createElement("div");
+    fallback.className = "image-fallback";
+    fallback.textContent = emoji || "🌍";
+
+    img.onerror = function() {
+        img.style.display = "none";
+        fallback.style.display = "block";
+    };
+
+    wrapper.appendChild(img);
+    wrapper.appendChild(fallback);
+
+    return wrapper;
+}
+
+/* DISPLAY BIOMES */
+
+function displayBiomes(key) {
+    const container = document.getElementById("biomeContainer");
+    const data = dimensions[key];
+
+    container.innerHTML = "";
+
+    document.getElementById("biomeHeading").textContent =
+        data.name + " Biomes";
+
+    document.getElementById("biomeSubtitle").textContent =
+        "Discover the different environments found in " + data.name + ".";
+
+    data.biomes.forEach(biome => {
+        const card = document.createElement("div");
+        card.className = "eco-card";
+
+        card.appendChild(createImage(
+            biomeImage(biome.id),
+            biome.name,
+            biome.emoji
+        ));
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+
+        const title = document.createElement("h3");
+        title.textContent = biome.name;
+
+        const description = document.createElement("p");
+        description.textContent = biome.description;
+
+        const button = document.createElement("button");
+        button.className = "card-button";
+        button.textContent = "VIEW BIOME";
+
+        button.addEventListener("click", () => {
+            openDetails(
+                biome.name,
+                biome.description,
+                biome.habitat,
+                biome.extra,
+                biomeImage(biome.id)
+            );
+        });
+
+        content.append(title,description,button);
+        card.appendChild(content);
+        container.appendChild(card);
+    });
+}
+
+/* DISPLAY MOBS */
+
+function displayMobs(key) {
+    const container = document.getElementById("mobContainer");
+    const data = dimensions[key];
+
+    container.innerHTML = "";
+
+    document.getElementById("mobHeading").textContent =
+        data.name + " Mobs";
+
+    document.getElementById("mobSubtitle").textContent =
+        "Meet the creatures that inhabit " + data.name + ".";
+
+    data.mobs.forEach(mob => {
+        const [name,image,description,habitat,extra] = mob;
+
+        const card = document.createElement("div");
+        card.className = "eco-card mob-card";
+
+        card.appendChild(createImage(
+            mobImage(image),
+            name,
+            "🐾"
+        ));
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+
+        const title = document.createElement("h3");
+        title.textContent = name;
+
+        const desc = document.createElement("p");
+        desc.textContent = description;
+
+        const button = document.createElement("button");
+        button.className = "card-button";
+        button.textContent = "VIEW DETAILS";
+
+        button.addEventListener("click", () => {
+            openDetails(
+                name,
+                description,
+                habitat,
+                extra,
+                mobImage(image)
+            );
+        });
+
+        content.append(title,desc,button);
+        card.appendChild(content);
+        container.appendChild(card);
+    });
+}
+
+/* CHANGE DIMENSION */
+
+function changeDimension(key,button) {
+    const data = dimensions[key];
+
+    if (!data) return;
+
+    document.documentElement.style.setProperty("--primary",data.theme.primary);
+    document.documentElement.style.setProperty("--secondary",data.theme.secondary);
+    document.documentElement.style.setProperty("--background",data.theme.background);
+    document.documentElement.style.setProperty("--surface",data.theme.surface);
+    document.documentElement.style.setProperty("--card",data.theme.card);
+    document.documentElement.style.setProperty("--glow",data.theme.glow);
+
+    document.getElementById("dimensionName").textContent = data.name;
+    document.getElementById("dimensionDescription").textContent = data.description;
+    document.getElementById("dimensionTag").textContent = data.tag;
+
+    const image = document.getElementById("dimensionImage");
+
+    image.style.display = "block";
+    image.src = dimensionImages[key];
+    image.alt = data.name;
+
+    document.querySelectorAll(".dimension-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    displayBiomes(key);
+    displayMobs(key);
+}
+
+/* DETAILS MODAL */
+
+function openDetails(title,description,habitat,extra,image) {
+    const modal = document.getElementById("detailsModal");
+    const modalImage = document.getElementById("modalImage");
+
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDescription").textContent = description;
+    document.getElementById("modalHabitat").textContent =
+        "Habitat / Environment: " + habitat;
+    document.getElementById("modalExtra").textContent =
+        "Additional Information: " + extra;
+
+    modalImage.style.display = "block";
+    modalImage.src = image;
+    modalImage.alt = title;
+
+    modalImage.onerror = function() {
+        modalImage.style.display = "none";
+    };
+
+    modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDetails() {
+    document.getElementById("detailsModal").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function closeModalOutside(event) {
+    if (event.target.id === "detailsModal") {
+        closeDetails();
+    }
+}
+
+document.addEventListener("keydown",event => {
+    if (event.key === "Escape") closeDetails();
+});
+
+/* INITIALIZE */
+
+displayBiomes("overworld");
+displayMobs("overworld");
+
+</script>
+
+</body>
+</html>
